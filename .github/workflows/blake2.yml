@@ -84,4 +84,6 @@ jobs:
           prepare: ${{ matrix.prepare }}
           package: ${{ github.workflow }}
       - uses: RustCrypto/actions/cross-install@prepare-lock-toolchain
-      - run: cross test --package ${{ github.workflow }} --target ${{ matrix.target }}
+      - run: cross test
+          --package ${{ github.workflow }}
+          --target ${{ matrix.target }}
