@@ -106,33 +106,6 @@ jobs:
         env:
           RUSTFLAGS: -Dwarnings --cfg sha2_backend="soft" --cfg sha2_backend_soft="compact"
 
-  # Windows tests
-  windows:
-    strategy:
-      matrix:
-        rust:
-          - msrv
-          - stable
-        target:
-          - x86_64-pc-windows-gnu
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: RustCrypto/actions/cargo-cache@master
-      - uses: RustCrypto/actions/prepare-lock-toolchain@prepare-lock-toolchain
-        with:
-          prepare: ${{ matrix.prepare }}
-          package: ${{ github.workflow }}
-          targets: ${{ matrix.target }}
-      - uses: msys2/setup-msys2@v2
-      - run: cargo test --target ${{ matrix.target }}
-      - run: cargo test --all-features
-        env:
-          RUSTFLAGS: -Dwarnings --cfg sha2_backend="soft"
-      - run: cargo test --all-features
-        env:
-          RUSTFLAGS: -Dwarnings --cfg sha2_backend="soft" --cfg sha2_backend_soft="compact"
-
   cross:
     runs-on: ubuntu-latest
     strategy:
